@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzmitry Salavei — Developer</title>
+<meta name="description" content="I ship finished software working alongside AI — from first idea to store listing, as one person.">
+
+<meta property="og:title" content="Dzmitry Salavei — Developer">
+<meta property="og:description" content="I ship finished software working alongside AI — from first idea to store listing, as one person.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F6F7F4;
+  --ink:#16181C;
+  --graphite:#5D625C;
+  --rule:#DEE0D9;
+  --pine:#2F5D50;
+
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+
+  --rail:104px;
+  --measure:60ch;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:clamp(16px,1.05vw + 13px,18px);
+  line-height:1.62;
+  font-optical-sizing:auto;
+}
+a{color:inherit}
+::selection{background:var(--pine);color:var(--paper)}
+
+.wrap{
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 28px 0 calc(28px + var(--rail));
+  position:relative;
+}
+
+.rail{position:absolute;left:28px;top:0;bottom:0;width:1px;background:var(--rule)}
+.rail::after{
+  content:"";
+  position:absolute;left:0;top:0;
+  width:1px;height:var(--rail-fill,0%);
+  background:var(--pine);
+  transition:height .45s cubic-bezier(.4,0,.2,1);
+}
+
+.stage{
+  padding:clamp(64px,9vw,124px) 0;
+  border-top:1px solid var(--rule);
+  position:relative;
+}
+.node{
+  position:absolute;
+  left:calc(-1 * var(--rail) - 4.5px);
+  top:calc(clamp(64px,9vw,124px) + .5em);
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  transition:background .35s ease,border-color .35s ease,transform .35s ease;
+}
+.stage.lit .node{background:var(--pine);border-color:var(--pine);transform:scale(1.15)}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.68rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--graphite);
+  margin:0 0 1.6em;
+  display:block;
+}
+
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(1.5rem,2.4vw,1.95rem);margin-bottom:.9em}
+h3{font-size:1.05rem;letter-spacing:-.01em;margin-bottom:.35em}
+p{max-width:var(--measure)}
+p + p{margin-top:1.1em}
+.muted{color:var(--graphite)}
+
+/* ---- hero ---- */
+.hero{padding:clamp(96px,16vh,180px) 0 clamp(72px,10vw,128px)}
+.hero h1{
+  font-size:clamp(2.35rem,6.2vw,4.2rem);
+  font-weight:700;
+  letter-spacing:-.035em;
+  max-width:18ch;
+  text-wrap:balance;
+}
+.hero h1 em{font-style:normal;color:var(--pine)}
+.hero .lede{
+  margin-top:1.4em;
+  font-size:clamp(1.05rem,1.5vw,1.2rem);
+  color:var(--graphite);
+  max-width:54ch;
+}
+.signature{
+  margin-top:2.9em;
+  display:flex;
+  align-items:center;
+  gap:1.3em;
+}
+.portrait{
+  width:106px;height:106px;
+  object-fit:cover;
+  display:block;
+  border-radius:2px;
+  flex:none;
+}
+.meta{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.05em;
+  color:var(--graphite);
+  display:flex;
+  flex-direction:column;
+  gap:.35em;
+}
+.meta .name{color:var(--ink);font-weight:500}
+
+/* ---- the loop: a real sequence, so it's numbered ---- */
+.loop{
+  display:grid;gap:0;
+  max-width:var(--measure);
+  counter-reset:step;
+}
+.step{
+  display:grid;
+  grid-template-columns:3.2em 1fr;
+  gap:1.4em;
+  padding:1.35em 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.step:first-child{border-top:1px solid var(--rule)}
+.step::before{
+  counter-increment:step;
+  content:counter(step,decimal-leading-zero);
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.1em;
+  color:var(--pine);
+}
+.step-body strong{
+  display:block;
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1rem;
+  letter-spacing:-.01em;
+  margin-bottom:.15em;
+}
+.step-body span{color:var(--graphite);font-size:.94em}
+
+.aside{
+  margin-top:2.6em;
+  padding-left:1.2em;
+  border-left:2px solid var(--pine);
+  max-width:54ch;
+}
+.aside p{margin:0;color:var(--graphite);font-size:.96em}
+code{
+  font-family:var(--mono);
+  font-size:.86em;
+  background:#EAEDE8;
+  padding:.12em .38em;
+  border-radius:3px;
+}
+
+/* ---- project ---- */
+.project{max-width:var(--measure)}
+.project h3{font-size:1.5rem;margin-bottom:.5em}
+.project h3 a{
+  text-decoration:none;
+  border-bottom:1px solid var(--rule);
+  transition:border-color .2s ease,color .2s ease;
+}
+.project h3 a:hover{color:var(--pine);border-color:var(--pine)}
+.facts{
+  margin-top:2em;
+  display:grid;gap:.1em;
+  max-width:44ch;
+}
+.fact{
+  display:flex;justify-content:space-between;gap:2em;
+  padding:.7em 0;
+  border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:.78rem;
+}
+.fact dt{color:var(--graphite);letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}
+.fact dd{margin:0;text-align:right}
+.tags{
+  margin-top:1.6em;
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.06em;
+  color:var(--graphite);
+}
+
+/* ---- writing ---- */
+.writing{list-style:none;margin:0;padding:0;max-width:var(--measure)}
+.writing li{border-bottom:1px solid var(--rule)}
+.writing li:first-child{border-top:1px solid var(--rule)}
+.writing a{
+  display:block;
+  padding:1.2em 0;
+  text-decoration:none;
+  transition:padding-left .25s ease;
+}
+.writing a:hover,.writing a:focus-visible{padding-left:.5em}
+.writing a:hover .w-title{color:var(--pine)}
+.w-title{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:-.01em;display:block;transition:color .2s ease}
+.w-meta{
+  font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--graphite);margin-top:.35em;display:block;
+}
+
+/* ---- contact ---- */
+.links{list-style:none;margin:0;padding:0;display:grid;gap:.2em;max-width:40ch}
+.links a{
+  display:flex;justify-content:space-between;align-items:baseline;gap:2em;
+  padding:.85em 0;
+  border-bottom:1px solid var(--rule);
+  text-decoration:none;
+  font-family:var(--mono);font-size:.85rem;
+  transition:padding-left .25s ease,color .25s ease;
+}
+.links a:hover,.links a:focus-visible{color:var(--pine);padding-left:.5em}
+.links span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+
+footer{
+  padding:3.5em 0 4em;
+  border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.06em;color:var(--graphite);
+}
+
+:focus-visible{outline:2px solid var(--pine);outline-offset:3px;border-radius:2px}
+
+@media (max-width:760px){
+  :root{--rail:26px}
+  .wrap{padding:0 22px 0 calc(22px + var(--rail))}
+  .rail{left:22px}
+  .node{left:calc(-1 * var(--rail) - 4.5px)}
+  .step{grid-template-columns:2.4em 1fr;gap:1em}
+  .fact{font-size:.72rem}
+  .portrait{width:78px;height:78px}
+  .signature{gap:1em}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="rail" id="rail"></div>
+
+  <header class="hero">
+    <h1>I ship finished software <em>working alongside AI</em> — idea to store listing, one person.</h1>
+    <p class="lede">Not prompting until something compiles. A deliberate division of labour: I decide what gets built and why, AI does the typing, and I stay responsible for every line that ships.</p>
+    <div class="signature">
+      <img class="portrait" src="portrait.jpg" alt="Dzmitry Salavei" width="440" height="440">
+      <div class="meta">
+        <span class="name">Dzmitry Salavei</span>
+        <span>Poland · remote</span>
+        <span>Building things</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="stage" id="s1">
+    <span class="node"></span>
+    <span class="eyebrow">Method</span>
+    <h2>How I actually build</h2>
+    <p class="muted" style="margin-bottom:2.4em">The workflow took a while to find. Most of what's written about coding with AI skips the part that matters: keeping one model out of the other's job.</p>
+
+    <div class="loop">
+      <div class="step">
+        <div class="step-body">
+          <strong>Describe the problem, not the solution</strong>
+          <span>A feature or a bug, in plain language, with the constraints that actually bind.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-body">
+          <strong>Get a written spec back</strong>
+          <span>Scope, approach, edge cases — as a document I can argue with before any code exists.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-body">
+          <strong>Hand the spec to the implementer</strong>
+          <span>A separate agent with terminal access. Well-scoped work, no design decisions left open.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-body">
+          <strong>Test it myself</strong>
+          <span>On real hardware, in the real environment. This is the step nobody can delegate.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-body">
+          <strong>Feed the result back</strong>
+          <span>What broke, what surprised me, what changed. Then round again.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="aside">
+      <p>The one thing that made it hold together across months: a <code>CLAUDE.md</code> in the repo root — architecture, known bugs, version history, updated after every change. Without it, every session starts from zero and the first ten messages go to re-explaining the project.</p>
+    </div>
+  </section>
+
+  <section class="stage" id="s2">
+    <span class="node"></span>
+    <span class="eyebrow">Project</span>
+    <h2>What came out of it</h2>
+    <div class="project">
+      <h3><a href="https://github.com/DemonazGH/LazyWords-Tauri">LazyWords</a></h3>
+      <p class="muted">A desktop app that shows flashcards as a floating overlay on top of whatever you're working on. Cards appear, stay a few seconds, disappear — no sessions, no interaction required. The idea was vocabulary that works like radio.</p>
+      <p class="muted">One product, built and shipped alone: architecture, Rust backend, installer, store submission, release automation, and the writing that got the first users. It started as an Electron prototype and was rewritten in Tauri when 120 MB felt indefensible for a window that shows two lines of text.</p>
+
+      <dl class="facts">
+        <div class="fact"><dt>Installer</dt><dd>8 MB, down from 120 MB</dd></div>
+        <div class="fact"><dt>Tests</dt><dd>27 unit tests, CI on every push</dd></div>
+        <div class="fact"><dt>Distribution</dt><dd>Microsoft Store · GitHub Releases</dd></div>
+        <div class="fact"><dt>Source</dt><dd>Open, MIT</dd></div>
+      </dl>
+
+      <div class="tags">Rust · Tauri v2 · Tokio · Vanilla JS · GitHub Actions · MSIX</div>
+    </div>
+  </section>
+
+  <section class="stage" id="s3">
+    <span class="node"></span>
+    <span class="eyebrow">Writing</span>
+    <h2>Notes from the build</h2>
+    <ul class="writing">
+      <li>
+        <a href="https://dev.to/demonazgh/i-rewrote-my-electron-app-in-tauri-and-cut-the-installer-from-120mb-to-8mb-heres-what-actually-40lh">
+          <span class="w-title">Rewriting an Electron app in Tauri: what actually broke</span>
+          <span class="w-meta">dev.to · Rust, Tauri</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://medium.com/@dz.salavei/i-stopped-studying-and-started-learning-passively-heres-the-app-i-built-for-it-e0283e203377">
+          <span class="w-title">I stopped studying and started learning passively</span>
+          <span class="w-meta">Medium · Product</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="stage" id="s4">
+    <span class="node"></span>
+    <span class="eyebrow">Contact</span>
+    <h2>Get in touch</h2>
+    <p class="muted" style="margin-bottom:2.2em">Happy to talk about building products this way, or about getting a real workflow out of AI tooling instead of a pile of half-finished branches.</p>
+    <ul class="links">
+      <li><a href="mailto:dz.salavei@gmail.com">dz.salavei@gmail.com<span>Email</span></a></li>
+      <li><a href="https://github.com/DemonazGH">DemonazGH<span>GitHub</span></a></li>
+      <li><a href="https://www.linkedin.com/in/dzmitry-salavei-dev/">dzmitry-salavei-dev<span>LinkedIn</span></a></li>
+    </ul>
+  </section>
+
+  <footer>© 2026 Dzmitry Salavei</footer>
+</main>
+
+<script>
+(function(){
+  var stages = Array.prototype.slice.call(document.querySelectorAll('.stage'));
+  var rail = document.getElementById('rail');
+  if(!stages.length || !rail) return;
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('lit'); });
+    },{rootMargin:'-25% 0px -55% 0px'});
+    stages.forEach(function(s){ io.observe(s); });
+  } else {
+    stages.forEach(function(s){ s.classList.add('lit'); });
+  }
+
+  var ticking = false;
+  function fill(){
+    var doc = document.documentElement;
+    var scrolled = window.scrollY || doc.scrollTop;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, (scrolled / max) * 100) : 0;
+    rail.style.setProperty('--rail-fill', pct + '%');
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ window.requestAnimationFrame(fill); ticking = true; }
+  }, {passive:true});
+  fill();
+})();
+</script>
+
+</body>
+</html>
