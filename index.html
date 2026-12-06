@@ -1,422 +1,828 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dzmitry Salavei — Developer</title>
-<meta name="description" content="I ship finished software working alongside AI — from first idea to store listing, as one person.">
-
-<meta property="og:title" content="Dzmitry Salavei — Developer">
-<meta property="og:description" content="I ship finished software working alongside AI — from first idea to store listing, as one person.">
-<meta property="og:type" content="website">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --paper:#F6F7F4;
-  --ink:#16181C;
-  --graphite:#5D625C;
-  --rule:#DEE0D9;
-  --pine:#2F5D50;
-
-  --display:"Bricolage Grotesque",system-ui,sans-serif;
-  --body:"Source Serif 4",Georgia,serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
-
-  --rail:104px;
-  --measure:60ch;
-}
-
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--body);
-  font-size:clamp(16px,1.05vw + 13px,18px);
-  line-height:1.62;
-  font-optical-sizing:auto;
-}
-a{color:inherit}
-::selection{background:var(--pine);color:var(--paper)}
-
-.wrap{
-  max-width:1080px;
-  margin:0 auto;
-  padding:0 28px 0 calc(28px + var(--rail));
-  position:relative;
-}
-
-.rail{position:absolute;left:28px;top:0;bottom:0;width:1px;background:var(--rule)}
-.rail::after{
-  content:"";
-  position:absolute;left:0;top:0;
-  width:1px;height:var(--rail-fill,0%);
-  background:var(--pine);
-  transition:height .45s cubic-bezier(.4,0,.2,1);
-}
-
-.stage{
-  padding:clamp(64px,9vw,124px) 0;
-  border-top:1px solid var(--rule);
-  position:relative;
-}
-.node{
-  position:absolute;
-  left:calc(-1 * var(--rail) - 4.5px);
-  top:calc(clamp(64px,9vw,124px) + .5em);
-  width:9px;height:9px;
-  border-radius:50%;
-  background:var(--paper);
-  border:1px solid var(--rule);
-  transition:background .35s ease,border-color .35s ease,transform .35s ease;
-}
-.stage.lit .node{background:var(--pine);border-color:var(--pine);transform:scale(1.15)}
-
-.eyebrow{
-  font-family:var(--mono);
-  font-size:.68rem;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--graphite);
-  margin:0 0 1.6em;
-  display:block;
-}
-
-h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
-h2{font-size:clamp(1.5rem,2.4vw,1.95rem);margin-bottom:.9em}
-h3{font-size:1.05rem;letter-spacing:-.01em;margin-bottom:.35em}
-p{max-width:var(--measure)}
-p + p{margin-top:1.1em}
-.muted{color:var(--graphite)}
-
-/* ---- hero ---- */
-.hero{padding:clamp(96px,16vh,180px) 0 clamp(72px,10vw,128px)}
-.hero h1{
-  font-size:clamp(2.35rem,6.2vw,4.2rem);
-  font-weight:700;
-  letter-spacing:-.035em;
-  max-width:18ch;
-  text-wrap:balance;
-}
-.hero h1 em{font-style:normal;color:var(--pine)}
-.hero .lede{
-  margin-top:1.4em;
-  font-size:clamp(1.05rem,1.5vw,1.2rem);
-  color:var(--graphite);
-  max-width:54ch;
-}
-.signature{
-  margin-top:2.9em;
-  display:flex;
-  align-items:center;
-  gap:1.3em;
-}
-.portrait{
-  width:106px;height:106px;
-  object-fit:cover;
-  display:block;
-  border-radius:2px;
-  flex:none;
-}
-.meta{
-  font-family:var(--mono);
-  font-size:.74rem;
-  letter-spacing:.05em;
-  color:var(--graphite);
-  display:flex;
-  flex-direction:column;
-  gap:.35em;
-}
-.meta .name{color:var(--ink);font-weight:500}
-
-/* ---- the loop: a real sequence, so it's numbered ---- */
-.loop{
-  display:grid;gap:0;
-  max-width:var(--measure);
-  counter-reset:step;
-}
-.step{
-  display:grid;
-  grid-template-columns:3.2em 1fr;
-  gap:1.4em;
-  padding:1.35em 0;
-  border-bottom:1px solid var(--rule);
-  align-items:baseline;
-}
-.step:first-child{border-top:1px solid var(--rule)}
-.step::before{
-  counter-increment:step;
-  content:counter(step,decimal-leading-zero);
-  font-family:var(--mono);
-  font-size:.72rem;
-  letter-spacing:.1em;
-  color:var(--pine);
-}
-.step-body strong{
-  display:block;
-  font-family:var(--display);
-  font-weight:600;
-  font-size:1rem;
-  letter-spacing:-.01em;
-  margin-bottom:.15em;
-}
-.step-body span{color:var(--graphite);font-size:.94em}
-
-.aside{
-  margin-top:2.6em;
-  padding-left:1.2em;
-  border-left:2px solid var(--pine);
-  max-width:54ch;
-}
-.aside p{margin:0;color:var(--graphite);font-size:.96em}
-code{
-  font-family:var(--mono);
-  font-size:.86em;
-  background:#EAEDE8;
-  padding:.12em .38em;
-  border-radius:3px;
-}
-
-/* ---- project ---- */
-.project{max-width:var(--measure)}
-.project h3{font-size:1.5rem;margin-bottom:.5em}
-.project h3 a{
-  text-decoration:none;
-  border-bottom:1px solid var(--rule);
-  transition:border-color .2s ease,color .2s ease;
-}
-.project h3 a:hover{color:var(--pine);border-color:var(--pine)}
-.facts{
-  margin-top:2em;
-  display:grid;gap:.1em;
-  max-width:44ch;
-}
-.fact{
-  display:flex;justify-content:space-between;gap:2em;
-  padding:.7em 0;
-  border-bottom:1px solid var(--rule);
-  font-family:var(--mono);font-size:.78rem;
-}
-.fact dt{color:var(--graphite);letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}
-.fact dd{margin:0;text-align:right}
-.tags{
-  margin-top:1.6em;
-  font-family:var(--mono);
-  font-size:.72rem;
-  letter-spacing:.06em;
-  color:var(--graphite);
-}
-
-/* ---- writing ---- */
-.writing{list-style:none;margin:0;padding:0;max-width:var(--measure)}
-.writing li{border-bottom:1px solid var(--rule)}
-.writing li:first-child{border-top:1px solid var(--rule)}
-.writing a{
-  display:block;
-  padding:1.2em 0;
-  text-decoration:none;
-  transition:padding-left .25s ease;
-}
-.writing a:hover,.writing a:focus-visible{padding-left:.5em}
-.writing a:hover .w-title{color:var(--pine)}
-.w-title{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:-.01em;display:block;transition:color .2s ease}
-.w-meta{
-  font-family:var(--mono);font-size:.7rem;
-  letter-spacing:.08em;text-transform:uppercase;
-  color:var(--graphite);margin-top:.35em;display:block;
-}
-
-/* ---- contact ---- */
-.links{list-style:none;margin:0;padding:0;display:grid;gap:.2em;max-width:40ch}
-.links a{
-  display:flex;justify-content:space-between;align-items:baseline;gap:2em;
-  padding:.85em 0;
-  border-bottom:1px solid var(--rule);
-  text-decoration:none;
-  font-family:var(--mono);font-size:.85rem;
-  transition:padding-left .25s ease,color .25s ease;
-}
-.links a:hover,.links a:focus-visible{color:var(--pine);padding-left:.5em}
-.links span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
-
-footer{
-  padding:3.5em 0 4em;
-  border-top:1px solid var(--rule);
-  font-family:var(--mono);font-size:.7rem;
-  letter-spacing:.06em;color:var(--graphite);
-}
-
-:focus-visible{outline:2px solid var(--pine);outline-offset:3px;border-radius:2px}
-
-@media (max-width:760px){
-  :root{--rail:26px}
-  .wrap{padding:0 22px 0 calc(22px + var(--rail))}
-  .rail{left:22px}
-  .node{left:calc(-1 * var(--rail) - 4.5px)}
-  .step{grid-template-columns:2.4em 1fr;gap:1em}
-  .fact{font-size:.72rem}
-  .portrait{width:78px;height:78px}
-  .signature{gap:1em}
-}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none !important;animation:none !important}
-}
-</style>
-</head>
-<body>
-
-<main class="wrap">
-  <div class="rail" id="rail"></div>
-
-  <header class="hero">
-    <h1>I ship finished software <em>working alongside AI</em> — idea to store listing, one person.</h1>
-    <p class="lede">Not prompting until something compiles. A deliberate division of labour: I decide what gets built and why, AI does the typing, and I stay responsible for every line that ships.</p>
-    <div class="signature">
-      <img class="portrait" src="portrait.jpg" alt="Dzmitry Salavei" width="440" height="440">
-      <div class="meta">
-        <span class="name">Dzmitry Salavei</span>
-        <span>Poland · remote</span>
-        <span>Building things</span>
-      </div>
-    </div>
-  </header>
-
-  <section class="stage" id="s1">
-    <span class="node"></span>
-    <span class="eyebrow">Method</span>
-    <h2>How I actually build</h2>
-    <p class="muted" style="margin-bottom:2.4em">The workflow took a while to find. Most of what's written about coding with AI skips the part that matters: keeping one model out of the other's job.</p>
-
-    <div class="loop">
-      <div class="step">
-        <div class="step-body">
-          <strong>Describe the problem, not the solution</strong>
-          <span>A feature or a bug, in plain language, with the constraints that actually bind.</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <title>Dzmitry Salavei — Small ideas. Made real.</title>
+    <meta
+      name="description"
+      content="Independent developer building useful software with AI. Explore LazyWords, CSV Change Guard and ArticleFlow — small tools for learning and everyday work."
+    />
+    <link rel="canonical" href="https://demonazgh.github.io/" />
+    <meta
+      property="og:title"
+      content="Dzmitry Salavei — Small ideas. Made real."
+    />
+    <meta
+      property="og:description"
+      content="Useful software for learning and everyday work. Explore LazyWords, CSV Change Guard and ArticleFlow."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://demonazgh.github.io/" />
+    <meta
+      property="og:image"
+      content="https://demonazgh.github.io/social-card.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Dzmitry Salavei — Small ideas. Made real. LazyWords, CSV Change Guard, ArticleFlow."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <noscript
+      ><style>
+        #article-feedback,
+        .demo-caption {
+          visibility: hidden;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="ds — Dzmitry Salavei, back to top"
+          >ds<span aria-hidden="true"
+            ><svg
+              class="icon spark-icon"
+              viewBox="0 0 40 40"
+              aria-hidden="true"
+            >
+              <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" /></svg></span
+          ><span class="brand-name">Dzmitry Salavei</span></a
+        >
+        <div class="nav-links">
+          <a href="#work">Work</a><a href="#about">About</a
+          ><a class="nav-contact" href="#contact"
+            >Let’s talk
+            <span aria-hidden="true"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" /></svg></span
+          ></a>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-body">
-          <strong>Get a written spec back</strong>
-          <span>Scope, approach, edge cases — as a document I can argue with before any code exists.</span>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> Independent
+            developer · Poland
+          </p>
+          <h1 id="hero-title">Small ideas.<br /><em>Made real.</em></h1>
+          <p class="hero-description">
+            I’m Dzmitry. I turn everyday friction into useful software — for the
+            way we learn, work, and get on with life.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#work"
+              >Explore my work
+              <span aria-hidden="true"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 5 19 19M5 19h14V5" /></svg></span></a
+            ><a class="text-link" href="https://github.com/DemonazGH"
+              >GitHub
+              <span aria-hidden="true"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></span
+            ></a>
+          </div>
+          <div class="hero-note">
+            <span class="little-line" aria-hidden="true"></span> One builder. AI
+            in the workflow. Real things shipped.
+          </div>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-body">
-          <strong>Hand the spec to the implementer</strong>
-          <span>A separate agent with terminal access. Well-scoped work, no design decisions left open.</span>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <svg class="hero-flower" viewBox="0 0 360 360" fill="none">
+            <g fill="currentColor">
+              <rect x="145" y="0" width="70" height="360" rx="35" />
+              <rect
+                x="145"
+                y="0"
+                width="70"
+                height="360"
+                rx="35"
+                transform="rotate(30 180 180)"
+              />
+              <rect
+                x="145"
+                y="0"
+                width="70"
+                height="360"
+                rx="35"
+                transform="rotate(60 180 180)"
+              />
+              <rect
+                x="145"
+                y="0"
+                width="70"
+                height="360"
+                rx="35"
+                transform="rotate(90 180 180)"
+              />
+              <rect
+                x="145"
+                y="0"
+                width="70"
+                height="360"
+                rx="35"
+                transform="rotate(120 180 180)"
+              />
+              <rect
+                x="145"
+                y="0"
+                width="70"
+                height="360"
+                rx="35"
+                transform="rotate(150 180 180)"
+              />
+            </g>
+          </svg>
+          <div class="floating-label label-top">
+            <span class="mini-icon"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" /></svg
+            ></span>
+            An idea worth building.
+          </div>
+          <div class="hero-word-card">
+            <div class="window-top">
+              <span class="word-logo">w.</span><span>LazyWords</span
+              ><span class="window-dots">•••</span>
+            </div>
+            <div class="hero-word-body">
+              <span class="micro-label">A little learning, anywhere.</span
+              ><strong>serendipity<span>✧</span></strong>
+              <p>
+                The art of finding something good<br />when you weren’t looking
+                for it.
+              </p>
+              <div class="word-bottom">
+                <span>ENGLISH · NOUN</span><span>01 / 03</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-csv-pill">
+            <span class="check-icon">✓</span>
+            <div>Changes, caught.<small>CSV Change Guard</small></div>
+            <span class="pill-spark">✦</span>
+          </div>
+          <div class="hero-article-pill">
+            <span>a</span><span class="chosen">an</span><span>the</span
+            ><small>A little more fluent.</small>
+          </div>
+          <span class="art-caption"
+            >IDEA
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12h18M14 5l7 7-7 7" />
+            </svg>
+            BUILD
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12h18M14 5l7 7-7 7" />
+            </svg>
+            SHIP
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12h18M14 5l7 7-7 7" />
+            </svg>
+            REPEAT</span
+          ><span class="tiny-star star-one"
+            ><svg
+              class="icon spark-icon"
+              viewBox="0 0 40 40"
+              aria-hidden="true"
+            >
+              <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" /></svg></span
+          ><span class="tiny-star star-two">+</span>
         </div>
+      </section>
+      <div class="intro-strip shell">
+        <span>Built for real life.</span
+        ><span
+          >Learning
+          <i
+            ><svg
+              class="icon spark-icon"
+              viewBox="0 0 40 40"
+              aria-hidden="true"
+            >
+              <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" /></svg
+          ></i>
+          Everyday tools
+          <i
+            ><svg
+              class="icon spark-icon"
+              viewBox="0 0 40 40"
+              aria-hidden="true"
+            >
+              <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" /></svg
+          ></i>
+          Thoughtful details</span
+        ><a href="#work" aria-label="Scroll to selected work"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v18M5 14l7 7 7-7" /></svg
+        ></a>
       </div>
-      <div class="step">
-        <div class="step-body">
-          <strong>Test it myself</strong>
-          <span>On real hardware, in the real environment. This is the step nobody can delegate.</span>
+      <section
+        class="work-section shell"
+        id="work"
+        aria-labelledby="work-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-number">01 / Selected work</p>
+            <h2 id="work-title">A few things I’ve <em>made.</em></h2>
+          </div>
+          <p>
+            Small, focused products.<br />
+            Each one starts with a real problem.
+          </p>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-body">
-          <strong>Feed the result back</strong>
-          <span>What broke, what surprised me, what changed. Then round again.</span>
+        <div class="work-toolbar">
+          <div
+            class="filters"
+            id="project-filters"
+            role="group"
+            aria-label="Filter projects"
+            hidden
+          >
+            <button
+              type="button"
+              class="filter"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All projects <span>03</span></button
+            ><button
+              type="button"
+              class="filter"
+              data-filter="learning"
+              aria-pressed="false"
+            >
+              Learning <span>02</span></button
+            ><button
+              type="button"
+              class="filter"
+              data-filter="tools"
+              aria-pressed="false"
+            >
+              Everyday tools <span>01</span>
+            </button>
+          </div>
+          <span class="toolbar-note"
+            >Built independently. Made to be used.</span
+          >
+          <p
+            class="sr-only"
+            id="filter-status"
+            role="status"
+            aria-live="polite"
+          ></p>
         </div>
+        <div class="projects">
+          <article
+            class="project project-lazy"
+            data-category="learning"
+            aria-labelledby="lazy-title"
+          >
+            <div class="project-copy">
+              <div class="project-topline">
+                <span class="project-index">01</span
+                ><span class="badge"
+                  ><span class="status-dot" aria-hidden="true"></span> Available
+                  for Windows</span
+                >
+              </div>
+              <div class="project-title-row">
+                <span class="app-icon lazy-icon" aria-hidden="true">w.</span>
+                <h3 id="lazy-title">LazyWords</h3>
+              </div>
+              <p class="project-tagline">Your day. A few new words.</p>
+              <p class="project-description">
+                Vocabulary that fits around your life. Floating flashcards
+                appear over whatever you’re working on, so a little learning
+                happens in the background.
+              </p>
+              <ul class="feature-list">
+                <li>Your own words, added in seconds</li>
+                <li>CSV, JSON &amp; XLSX dictionaries</li>
+                <li>Custom shortcuts and delayed answers</li>
+              </ul>
+              <div class="project-links">
+                <a
+                  class="button button-dark"
+                  href="https://lazywords.pages.dev/"
+                  >Meet LazyWords
+                  <span aria-hidden="true"
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
+                ><a
+                  class="text-link"
+                  href="https://github.com/DemonazGH/LazyWords-Tauri"
+                  >Source
+                  <span aria-hidden="true"
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span
+                ></a>
+              </div>
+              <p class="tech-stack">
+                Rust <span>·</span> Tauri 2 <span>·</span> Vanilla JS
+              </p>
+            </div>
+            <div class="project-visual lazy-visual">
+              <span class="visual-label"
+                >A SMALL WINDOW. A WIDER VOCABULARY.</span
+              >
+              <div class="desktop-scene">
+                <div class="background-window" aria-hidden="true">
+                  <div class="window-controls">
+                    <i></i><i></i><i></i><span>Your everyday work</span>
+                  </div>
+                  <div class="mock-work">
+                    <div class="mock-sidebar"><b></b><i></i><i></i><i></i></div>
+                    <div class="mock-document">
+                      <strong>A little room to grow.</strong><i></i><i></i
+                      ><i></i>
+                      <div></div>
+                      <i></i><i></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="demo-word-card">
+                  <div class="window-top">
+                    <span class="word-logo">w.</span><span>LazyWords</span
+                    ><span class="live-indicator">Learning, quietly</span>
+                  </div>
+                  <div
+                    id="word-content"
+                    class="demo-word-content"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  >
+                    <span class="micro-label" id="word-language"
+                      >EN
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 12h18M14 5l7 7-7 7" />
+                      </svg>
+                      EN</span
+                    ><strong id="word-term">serendipity</strong>
+                    <p id="word-translation">a happy discovery</p>
+                    <span class="word-counter" id="word-counter">01 / 03</span>
+                  </div>
+                  <button id="next-word" class="next-word" type="button" hidden>
+                    Next word
+                    <span aria-hidden="true"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 12h18M14 5l7 7-7 7" /></svg
+                    ></span>
+                  </button>
+                </div>
+              </div>
+              <p class="demo-caption">
+                <span aria-hidden="true"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 19 5 5M19 5H5v14" /></svg
+                ></span>
+                A tiny taste. Try the next word.
+              </p>
+            </div>
+          </article>
+          <article
+            class="project project-csv"
+            data-category="tools"
+            aria-labelledby="csv-title"
+          >
+            <div class="project-copy">
+              <div class="project-topline">
+                <span class="project-index">02</span
+                ><span class="badge"
+                  ><span class="status-dot" aria-hidden="true"></span> Free
+                  beta</span
+                >
+              </div>
+              <div class="project-title-row">
+                <span class="app-icon csv-icon" aria-hidden="true">⌘</span>
+                <h3 id="csv-title">CSV Change Guard</h3>
+              </div>
+              <p class="project-tagline">
+                Catch the change. Before the import.
+              </p>
+              <p class="project-description">
+                Compare your current Shopify product CSV with a proposed update.
+                Spot unexpected prices, blanked fields, and identifier issues
+                before you import.
+              </p>
+              <ul class="feature-list">
+                <li>CSV processing stays on your computer</li>
+                <li>Clear warnings for changes that matter</li>
+                <li>Export HTML, CSV &amp; JSON reports</li>
+              </ul>
+              <div class="project-links">
+                <a
+                  class="button button-dark"
+                  href="https://csv-change-guard.pages.dev/demo"
+                  >Explore the demo
+                  <span aria-hidden="true"
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
+                ><a
+                  class="text-link"
+                  href="https://csv-change-guard.pages.dev/#download"
+                  >Get the beta
+                  <span aria-hidden="true"
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 3v18M5 14l7 7 7-7" /></svg></span
+                ></a>
+              </div>
+              <p class="tech-stack">
+                JavaScript <span>·</span> Local processing
+                <span>·</span> Standalone HTML
+              </p>
+            </div>
+            <div class="project-visual csv-visual">
+              <span class="visual-label">LESS GUESSWORK. MORE CLARITY.</span>
+              <div class="csv-window" id="csv-demo">
+                <div class="csv-window-header">
+                  <span class="csv-window-logo" aria-hidden="true">⌘</span
+                  ><strong>Change review</strong
+                  ><span class="file-pill">products.csv</span>
+                </div>
+                <p id="csv-summary" class="csv-summary" aria-live="polite">
+                  Baseline · 3 products
+                </p>
+                <div class="csv-table-wrap">
+                  <table class="csv-table">
+                    <caption class="sr-only">
+                      Illustrative product CSV comparison
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">SKU</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Everyday tote</td>
+                        <td class="price-cell">
+                          <span class="baseline-only">$29.00</span
+                          ><span class="diff-only"
+                            ><s>$29</s> $19
+                            <span class="sr-only">price changed</span></span
+                          >
+                        </td>
+                        <td>ET-01</td>
+                      </tr>
+                      <tr>
+                        <td>Desk light</td>
+                        <td>$48.00</td>
+                        <td class="sku-cell">
+                          <span class="baseline-only">DL-02</span
+                          ><span class="diff-only blank-value"
+                            >empty <span aria-hidden="true">!</span
+                            ><span class="sr-only">previously DL-02</span></span
+                          >
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Pocket notebook</td>
+                        <td>$12.00</td>
+                        <td>PN-03</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="csv-window-footer">
+                  <span class="baseline-only"
+                    ><span class="small-check" aria-hidden="true">✓</span> Your
+                    current export</span
+                  ><span class="diff-only"
+                    ><span class="warning-dot" aria-hidden="true">!</span> Worth
+                    a second look.</span
+                  ><button
+                    type="button"
+                    id="csv-toggle"
+                    aria-pressed="false"
+                    hidden
+                  >
+                    Show changes
+                    <span aria-hidden="true"
+                      ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M5 5h14v14" /></svg
+                    ></span>
+                  </button>
+                </div>
+              </div>
+              <p class="demo-caption">
+                Illustrative preview · Try “Show changes”
+              </p>
+            </div>
+          </article>
+          <article
+            class="project project-articles"
+            data-category="learning"
+            aria-labelledby="article-title"
+          >
+            <div class="project-copy">
+              <div class="project-topline">
+                <span class="project-index">03</span
+                ><span class="badge badge-development"
+                  ><span class="status-dot" aria-hidden="true"></span> In
+                  development</span
+                >
+              </div>
+              <div class="project-title-row">
+                <span class="app-icon article-icon" aria-hidden="true"
+                  >a<span
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span
+                ></span>
+                <h3 id="article-title">ArticleFlow</h3>
+              </div>
+              <p class="project-tagline">Little words. A big difference.</p>
+              <p class="project-description">
+                A, an, the… or nothing at all? Build a feel for English articles
+                through short, interactive challenges, with an explanation when
+                you need it.
+              </p>
+              <ul class="feature-list">
+                <li>Find your pace in Zen or timed Blitz mode</li>
+                <li>Three difficulty levels, instant feedback</li>
+                <li>Local progress, streaks, and ranks</li>
+              </ul>
+              <div class="project-links">
+                <a class="button button-dark" href="#article-demo"
+                  >Try a question
+                  <span aria-hidden="true"
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 12h18M14 5l7 7-7 7" /></svg></span></a
+                ><span class="coming-note"
+                  >A small preview of what’s next.</span
+                >
+              </div>
+              <p class="tech-stack">
+                React <span>·</span> TypeScript <span>·</span> Vite
+              </p>
+            </div>
+            <div class="project-visual article-visual">
+              <span class="visual-label"
+                >MAKE ENGLISH FEEL A LITTLE MORE NATURAL.</span
+              >
+              <div class="article-window" id="article-demo" tabindex="-1">
+                <div class="article-window-header">
+                  <span class="article-wordmark">ArticleFlow<span>✦</span></span
+                  ><span class="zen-label">◌ Zen mode</span>
+                </div>
+                <div class="exercise-progress" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span
+                  ><span></span>
+                </div>
+                <span class="micro-label">A QUICK PRACTICE</span>
+                <p class="exercise-sentence">
+                  She is
+                  <span id="article-blank" class="article-blank">___</span
+                  ><br />engineer.
+                </p>
+                <div
+                  class="answer-options"
+                  id="article-options"
+                  role="group"
+                  aria-label="Choose the missing article"
+                  hidden
+                >
+                  <button type="button" data-answer="a" aria-pressed="false">
+                    a</button
+                  ><button type="button" data-answer="an" aria-pressed="false">
+                    an</button
+                  ><button type="button" data-answer="the" aria-pressed="false">
+                    the</button
+                  ><button
+                    type="button"
+                    data-answer="none"
+                    aria-pressed="false"
+                    aria-label="No article"
+                  >
+                    —
+                  </button>
+                </div>
+                <p
+                  id="article-feedback"
+                  class="article-feedback"
+                  aria-live="polite"
+                >
+                  Choose the missing article.
+                </p>
+                <noscript
+                  ><p class="article-feedback">
+                    The answer is “an”: “engineer” starts with a vowel sound.
+                  </p></noscript
+                >
+              </div>
+              <p class="demo-caption">
+                Go on, trust your intuition.
+                <span aria-hidden="true"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21V3M5 10l7-7 7 7" /></svg
+                ></span>
+              </p>
+            </div>
+          </article>
+        </div>
+        <a class="more-work text-link" href="https://github.com/DemonazGH"
+          >More experiments live on GitHub
+          <span aria-hidden="true"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M5 5h14v14" /></svg></span
+        ></a>
+      </section>
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="shell about-grid">
+          <div class="about-person">
+            <p class="eyebrow section-number">
+              02 / The person behind the pixels
+            </p>
+            <div class="portrait-frame">
+              <img
+                src="portrait.jpg"
+                alt="Dzmitry Salavei"
+                width="440"
+                height="440"
+                decoding="async"
+              /><span class="portrait-sticker" aria-hidden="true"
+                >Always<br /><em>building.</em>
+                <svg
+                  class="icon spark-icon"
+                  viewBox="0 0 40 40"
+                  aria-hidden="true"
+                >
+                  <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" /></svg
+              ></span>
+            </div>
+            <div class="person-caption">
+              <strong>Dzmitry Salavei</strong
+              ><span>Based in Poland · Building independently</span>
+            </div>
+          </div>
+          <div class="about-copy">
+            <h2 id="about-title">
+              Curiosity starts it.<br /><em>Care ships it.</em>
+            </h2>
+            <p>
+              I’m drawn to small problems that show up every day. A word you
+              keep forgetting. A spreadsheet change you almost miss. A grammar
+              rule that never quite clicks.
+            </p>
+            <p>
+              I build the tools I wish existed, and take them all the way from
+              an idea to something you can use. AI is part of how I work. The
+              decisions, the testing, and the responsibility stay with me.
+            </p>
+            <div class="method-grid">
+              <div>
+                <span>01</span>
+                <h3>Find the friction</h3>
+                <p>Start with a real problem and a clear reason to solve it.</p>
+              </div>
+              <div>
+                <span>02</span>
+                <h3>Build with intent</h3>
+                <p>
+                  Shape the scope, work with AI, and sweat the useful details.
+                </p>
+              </div>
+              <div>
+                <span>03</span>
+                <h3>Ship. Learn. Repeat.</h3>
+                <p>Test in the real world and make the next version better.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="writing-section shell"
+        id="writing"
+        aria-labelledby="writing-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-number">03 / Notes along the way</p>
+            <h2 id="writing-title">Behind the <em>build.</em></h2>
+          </div>
+          <p>
+            The decisions, detours,<br />
+            and things I learned by doing.
+          </p>
+        </div>
+        <div class="writing-grid">
+          <a
+            class="writing-card"
+            href="https://dev.to/demonazgh/i-rewrote-my-electron-app-in-tauri-and-cut-the-installer-from-120mb-to-8mb-heres-what-actually-40lh"
+            ><div class="writing-meta">
+              <span>Engineering · dev.to</span
+              ><span aria-hidden="true"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg
+              ></span>
+            </div>
+            <h3>From 120 MB to 8 MB.<br />And everything that broke.</h3>
+            <p>What rewriting my Electron app in Tauri actually looked like.</p>
+            <span class="read-story"
+              >Read the story
+              <span aria-hidden="true"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12h18M14 5l7 7-7 7" /></svg></span></span></a
+          ><a
+            class="writing-card"
+            href="https://medium.com/@dz.salavei/i-stopped-studying-and-started-learning-passively-heres-the-app-i-built-for-it-e0283e203377"
+            ><div class="writing-meta">
+              <span>Product · Medium</span
+              ><span aria-hidden="true"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg
+              ></span>
+            </div>
+            <h3>What if learning didn’t<br />need a study session?</h3>
+            <p>The everyday frustration that turned into LazyWords.</p>
+            <span class="read-story"
+              >Read the story
+              <span aria-hidden="true"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12h18M14 5l7 7-7 7" /></svg></span></span
+          ></a>
+        </div>
+      </section>
+      <section
+        class="contact-section shell"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">A good conversation can start something.</p>
+            <h2 id="contact-title">
+              Have a small idea?<br /><em>Let’s make it real.</em>
+            </h2>
+            <a class="button button-dark" href="mailto:dz.salavei@gmail.com"
+              >Say hello
+              <span aria-hidden="true"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
+            ><a class="contact-email" href="mailto:dz.salavei@gmail.com"
+              >dz.salavei@gmail.com</a
+            >
+          </div>
+          <span class="contact-spark" aria-hidden="true"
+            ><svg
+              class="icon spark-icon"
+              viewBox="0 0 40 40"
+              aria-hidden="true"
+            >
+              <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" /></svg
+          ></span>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <a class="footer-signature" href="#" aria-label="ds — Back to top"
+        >ds<span aria-hidden="true"
+          ><svg class="icon spark-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" /></svg></span></a
+      ><span>© <span id="year">2026</span> Dzmitry Salavei</span>
+      <div>
+        <a href="https://github.com/DemonazGH"
+          >GitHub
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" /></svg></a
+        ><a href="https://www.linkedin.com/in/dzmitry-salavei-dev/"
+          >LinkedIn
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" /></svg></a
+        ><a href="mailto:dz.salavei@gmail.com"
+          >Email
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" /></svg
+        ></a>
       </div>
-    </div>
-
-    <div class="aside">
-      <p>The one thing that made it hold together across months: a <code>CLAUDE.md</code> in the repo root — architecture, known bugs, version history, updated after every change. Without it, every session starts from zero and the first ten messages go to re-explaining the project.</p>
-    </div>
-  </section>
-
-  <section class="stage" id="s2">
-    <span class="node"></span>
-    <span class="eyebrow">Project</span>
-    <h2>What came out of it</h2>
-    <div class="project">
-      <h3><a href="https://github.com/DemonazGH/LazyWords-Tauri">LazyWords</a></h3>
-      <p class="muted">A desktop app that shows flashcards as a floating overlay on top of whatever you're working on. Cards appear, stay a few seconds, disappear — no sessions, no interaction required. The idea was vocabulary that works like radio.</p>
-      <p class="muted">One product, built and shipped alone: architecture, Rust backend, installer, store submission, release automation, and the writing that got the first users. It started as an Electron prototype and was rewritten in Tauri when 120 MB felt indefensible for a window that shows two lines of text.</p>
-
-      <dl class="facts">
-        <div class="fact"><dt>Installer</dt><dd>8 MB, down from 120 MB</dd></div>
-        <div class="fact"><dt>Tests</dt><dd>27 unit tests, CI on every push</dd></div>
-        <div class="fact"><dt>Distribution</dt><dd>Microsoft Store · GitHub Releases</dd></div>
-        <div class="fact"><dt>Source</dt><dd>Open, MIT</dd></div>
-      </dl>
-
-      <div class="tags">Rust · Tauri v2 · Tokio · Vanilla JS · GitHub Actions · MSIX</div>
-    </div>
-  </section>
-
-  <section class="stage" id="s3">
-    <span class="node"></span>
-    <span class="eyebrow">Writing</span>
-    <h2>Notes from the build</h2>
-    <ul class="writing">
-      <li>
-        <a href="https://dev.to/demonazgh/i-rewrote-my-electron-app-in-tauri-and-cut-the-installer-from-120mb-to-8mb-heres-what-actually-40lh">
-          <span class="w-title">Rewriting an Electron app in Tauri: what actually broke</span>
-          <span class="w-meta">dev.to · Rust, Tauri</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://medium.com/@dz.salavei/i-stopped-studying-and-started-learning-passively-heres-the-app-i-built-for-it-e0283e203377">
-          <span class="w-title">I stopped studying and started learning passively</span>
-          <span class="w-meta">Medium · Product</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="stage" id="s4">
-    <span class="node"></span>
-    <span class="eyebrow">Contact</span>
-    <h2>Get in touch</h2>
-    <p class="muted" style="margin-bottom:2.2em">Happy to talk about building products this way, or about getting a real workflow out of AI tooling instead of a pile of half-finished branches.</p>
-    <ul class="links">
-      <li><a href="mailto:dz.salavei@gmail.com">dz.salavei@gmail.com<span>Email</span></a></li>
-      <li><a href="https://github.com/DemonazGH">DemonazGH<span>GitHub</span></a></li>
-      <li><a href="https://www.linkedin.com/in/dzmitry-salavei-dev/">dzmitry-salavei-dev<span>LinkedIn</span></a></li>
-    </ul>
-  </section>
-
-  <footer>© 2026 Dzmitry Salavei</footer>
-</main>
-
-<script>
-(function(){
-  var stages = Array.prototype.slice.call(document.querySelectorAll('.stage'));
-  var rail = document.getElementById('rail');
-  if(!stages.length || !rail) return;
-
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('lit'); });
-    },{rootMargin:'-25% 0px -55% 0px'});
-    stages.forEach(function(s){ io.observe(s); });
-  } else {
-    stages.forEach(function(s){ s.classList.add('lit'); });
-  }
-
-  var ticking = false;
-  function fill(){
-    var doc = document.documentElement;
-    var scrolled = window.scrollY || doc.scrollTop;
-    var max = doc.scrollHeight - window.innerHeight;
-    var pct = max > 0 ? Math.min(100, (scrolled / max) * 100) : 0;
-    rail.style.setProperty('--rail-fill', pct + '%');
-    ticking = false;
-  }
-  window.addEventListener('scroll', function(){
-    if(!ticking){ window.requestAnimationFrame(fill); ticking = true; }
-  }, {passive:true});
-  fill();
-})();
-</script>
-
-</body>
+      <a class="back-top" href="#"
+        >Back to top
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21V3M5 10l7-7 7 7" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>
