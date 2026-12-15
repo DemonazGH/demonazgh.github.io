@@ -7,7 +7,7 @@
     <title>Dzmitry Salavei — Small ideas. Made real.</title>
     <meta
       name="description"
-      content="Independent developer building useful software with AI. Explore LazyWords, CSV Change Guard and ArticleFlow — small tools for learning and everyday work."
+      content="Independent developer building tools for learning, work and historical research. Explore LazyWords, CSV Change Guard, BNR Digital Archive and ArticleFlow."
     />
     <link rel="canonical" href="https://demonazgh.github.io/" />
     <meta
@@ -16,7 +16,7 @@
     />
     <meta
       property="og:description"
-      content="Useful software for learning and everyday work. Explore LazyWords, CSV Change Guard and ArticleFlow."
+      content="Explore LazyWords, CSV Change Guard, BNR Digital Archive and ArticleFlow. Tools for learning, work and historical research."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://demonazgh.github.io/" />
@@ -265,7 +265,7 @@
               data-filter="all"
               aria-pressed="true"
             >
-              All projects <span>03</span></button
+              All projects <span>04</span></button
             ><button
               type="button"
               class="filter"
@@ -279,7 +279,14 @@
               data-filter="tools"
               aria-pressed="false"
             >
-              Everyday tools <span>01</span>
+              Everyday tools <span>01</span></button
+            ><button
+              type="button"
+              class="filter"
+              data-filter="research"
+              aria-pressed="false"
+            >
+              Research <span>01</span>
             </button>
           </div>
           <span class="toolbar-note"
@@ -533,13 +540,111 @@
             </div>
           </article>
           <article
+            class="project project-bnr"
+            id="bnr"
+            data-category="research"
+            aria-labelledby="bnr-title"
+          >
+            <div class="project-copy">
+              <div class="project-topline">
+                <span class="project-index">03</span>
+                <span class="badge">
+                  <span class="status-dot" aria-hidden="true"></span> Digital humanities
+                </span>
+              </div>
+              <div class="project-title-row">
+                <span class="app-icon bnr-icon" aria-hidden="true">
+                  <svg viewBox="0 0 42 48" width="23" height="27">
+                    <path d="M2 2H40V28Q40 39 21 47Q2 39 2 28Z" fill="#982433" />
+                    <path d="M21 8V37M11 16H31M11 25H31" stroke="#fff9ee" stroke-width="3.1" />
+                  </svg>
+                </span>
+                <h3 id="bnr-title">BNR Digital Archive</h3>
+              </div>
+              <p class="project-tagline">Making history searchable.</p>
+              <p class="project-description">
+                Explore the history of the Belarusian Democratic Republic in
+                Belarusian and Russian. Follow a name from a timeline entry to
+                a letter, a passport or a petition to the League of Nations.
+              </p>
+              <ul class="feature-list">
+                <li>Search by name or archival reference</li>
+                <li>Trace events on an interactive map</li>
+                <li>Compare people’s roles and check the sources</li>
+              </ul>
+              <div class="project-links">
+                <a class="button button-dark" href="https://demonazgh.github.io/bnr-archive/"
+                  >Explore the archive
+                  <span aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <path d="M5 19 19 5M5 5h14v14" />
+                    </svg>
+                  </span>
+                </a>
+                <a
+                  class="text-link"
+                  href="https://github.com/DemonazGH/bnr-archive"
+                  aria-label="GitHub repository for BNR Digital Archive"
+                  >GitHub
+                  <span aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <path d="M5 19 19 5M5 5h14v14" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+              <p class="tech-stack">
+                TypeScript <span>·</span> Python <span>·</span> D3&nbsp;Geo
+                <span class="bnr-divider">·</span> GitHub&nbsp;Actions <span>·</span> Playwright
+              </p>
+            </div>
+            <div class="project-visual bnr-visual">
+              <span class="visual-label">THREE CITIES IN THE ARCHIVE</span>
+              <div class="bnr-atlas">
+                <div class="bnr-masthead">
+                  <strong lang="be">БНР · Лічбавы архіў</strong>
+                  <span>1917–1970</span>
+                </div>
+                <div class="bnr-map" role="radiogroup" aria-label="Choose a city to preview an archive record">
+                  <label class="bnr-minsk">
+                    <input type="radio" name="bnr-city" value="minsk" checked />
+                    Minsk
+                  </label>
+                  <label class="bnr-prague">
+                    <input type="radio" name="bnr-city" value="prague" />
+                    Prague
+                  </label>
+                  <label class="bnr-geneva">
+                    <input type="radio" name="bnr-city" value="geneva" />
+                    Geneva
+                  </label>
+                </div>
+                <div class="bnr-records" aria-live="polite" aria-atomic="true">
+                  <a class="bnr-minsk" href="https://demonazgh.github.io/bnr-archive/#event-E010">
+                    <span>Minsk · March 1918</span>
+                    The Third Charter and independence
+                  </a>
+                  <a class="bnr-prague" href="https://demonazgh.github.io/bnr-archive/#prague-1931">
+                    <span>Prague · 1931–1932</span>
+                    Two petitions to the League of Nations
+                  </a>
+                  <a class="bnr-geneva" href="https://demonazgh.github.io/bnr-archive/#zacharka-1932">
+                    <span>Geneva · November 1932</span>
+                    A memorandum reaches Geneva
+                  </a>
+                </div>
+              </div>
+              <p class="bnr-hint">Choose a city, then open its story.</p>
+            </div>
+          </article>
+          <article
             class="project project-articles"
             data-category="learning"
             aria-labelledby="article-title"
           >
             <div class="project-copy">
               <div class="project-topline">
-                <span class="project-index">03</span
+                <span class="project-index">04</span
                 ><span class="badge badge-development"
                   ><span class="status-dot" aria-hidden="true"></span> In
                   development</span

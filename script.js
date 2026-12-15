@@ -25,13 +25,9 @@
       });
 
       if (status && announce) {
-        const category =
-          filter === "all"
-            ? ""
-            : filter === "learning"
-              ? " learning"
-              : " data tool";
-        status.textContent = `Showing ${visibleCount}${category} project${visibleCount === 1 ? "" : "s"}.`;
+        const category = filter === "tools" ? "everyday tools" : filter;
+        const scope = filter === "all" ? "" : ` in ${category}`;
+        status.textContent = `Showing ${visibleCount} project${visibleCount === 1 ? "" : "s"}${scope}.`;
       }
     }
 

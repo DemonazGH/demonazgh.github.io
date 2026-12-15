@@ -562,6 +562,7 @@ h2 em {
   line-height: 1.7;
 }
 .work-toolbar {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -572,6 +573,13 @@ h2 em {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+@container (inline-size < 420px) {
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    inline-size: 100%;
+  }
 }
 .filter {
   padding: 9px 15px;
@@ -1073,6 +1081,153 @@ h2 em {
   font-size: 10px;
   color: var(--muted);
   max-width: 130px;
+}
+.bnr-icon {
+  background: #f5e1d8;
+}
+.project-bnr .project-copy {
+  container-type: inline-size;
+}
+@container (inline-size < 320px) {
+  .project-bnr .bnr-divider {
+    display: block;
+    font-size: 0;
+    margin-block: 3px;
+  }
+  .project-bnr .project-links {
+    gap: 14px;
+  }
+  .project-bnr .button {
+    padding-inline: 12px;
+    gap: 9px;
+  }
+  .project-bnr .text-link {
+    gap: 6px;
+  }
+}
+.bnr-visual {
+  background: #f1e4d7;
+  color: #472e23;
+}
+.bnr-visual .visual-label,
+.bnr-hint {
+  color: #765443;
+}
+.bnr-hint {
+  position: absolute;
+  bottom: 28px;
+  font-size: 11px;
+}
+.bnr-atlas {
+  container-type: inline-size;
+  inline-size: min(100%, 440px);
+  background: #fffaf0;
+  border: 1px solid #d5bda3;
+  border-radius: 10px;
+  box-shadow: 0 16px 30px #67301616;
+}
+.bnr-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 14px 5%;
+  font: 10px var(--display);
+  letter-spacing: 0.06em;
+  color: #872435;
+}
+.bnr-masthead strong {
+  font: bold clamp(0.875rem, 0.6rem + 2cqi, 1.15rem) Georgia, serif;
+  letter-spacing: 0;
+}
+.bnr-map {
+  position: relative;
+  aspect-ratio: 440 / 226;
+  background: #f3e8cd url("bnr-map.svg") center / contain no-repeat;
+  box-shadow: inset 0 0 0 1px #76544322;
+}
+/* The radio centres match the projected cities in bnr-map.svg. */
+.bnr-map label {
+  position: absolute;
+  transform: translate(-15px, -50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  min-block-size: 32px;
+  cursor: pointer;
+  font: 600 clamp(0.7rem, 0.5rem + 1.2cqi, 0.875rem) var(--body);
+  background: #fffaf0ed;
+  box-shadow: 0 2px 6px #472e2320;
+  border-radius: 18px;
+}
+.bnr-map .bnr-minsk {
+  left: 76.92%;
+  top: 21.92%;
+}
+.bnr-map .bnr-prague {
+  left: 47.11%;
+  top: 54.52%;
+}
+.bnr-map .bnr-geneva {
+  left: 24.96%;
+  top: 80.38%;
+}
+.bnr-map input {
+  margin: 0;
+  inline-size: 12px;
+  block-size: 12px;
+  accent-color: #982433;
+  cursor: pointer;
+}
+.bnr-map label:hover {
+  box-shadow: 0 0 0 1px #982433;
+}
+.bnr-map label:has(:checked) {
+  color: white;
+  background: #872435;
+}
+.bnr-map label:has(:focus-visible) {
+  outline: 3px solid #2655bd;
+  outline-offset: 3px;
+}
+.bnr-map:has(.bnr-minsk :checked) + .bnr-records a:not(.bnr-minsk),
+.bnr-map:has(.bnr-prague :checked) + .bnr-records a:not(.bnr-prague),
+.bnr-map:has(.bnr-geneva :checked) + .bnr-records a:not(.bnr-geneva) {
+  display: none;
+}
+.bnr-records a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: 5px 12px;
+  padding: 14px 5%;
+  min-block-size: 84px;
+  font: clamp(1rem, 0.65rem + 2cqi, 1.25rem) / 1.2 var(--serif);
+}
+.bnr-records span {
+  font: 600 10px var(--body);
+  color: #872435;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bnr-records a::after {
+  content: "↗" / "";
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  color: #872435;
+  font: 20px var(--body);
+}
+.bnr-records a:hover {
+  color: #872435;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@container (inline-size < 345px) {
+  .bnr-records a {
+    min-block-size: 98px;
+  }
 }
 .article-visual {
   background: #ede6f2;
